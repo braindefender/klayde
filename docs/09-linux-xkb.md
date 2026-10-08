@@ -38,10 +38,9 @@
 ```text
 default partial alphanumeric_keys
 xkb_symbols "ULOM" {
-    include "pc+inet(evdev)";
-    include "level3(ralt_switch)";
+    include "pc+inet(evdev)"
+    include "level3(ralt_switch)"
     name[Group1]= "Universal Layout Ortho Merged";
-    name[Group2]= "Universal Layout Ortho Merged (caps)";
     key <CAPS> { [ ISO_Next_Group ] };
     key <AE01> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ 1, exclam ], symbols[Group2] = [ 1, exclam ] };
     key <AD01> { type[Group1]="FOUR_LEVEL_ALPHABETIC", type[Group2]="FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ q, Q, Greek_psi, Greek_PSI ], symbols[Group2] = [ Cyrillic_be, Cyrillic_BE, Greek_psi, Greek_PSI ] };
@@ -51,7 +50,7 @@ xkb_symbols "ULOM" {
 
 Пример выше — режим `caps_is_shift=false` (merged, две группы).
 При `caps_is_shift=true` (english/russian, стандарт) групп одна:
-строки `name[Group2]`, `key <CAPS>` и все `type[Group2]`/`symbols[Group2]`
+строка `key <CAPS>` и все `type[Group2]`/`symbols[Group2]`
 отсутствуют (ср. системные дампы `docs/xkb-en_US.xkb`,
 `docs/xkb-ru_RU.xkb`). Подробности — раздел 4.
 
@@ -145,7 +144,7 @@ XKB-коды идут по физическим рядам staggered-клави�
 
 - `true` (стандарт, english/russian): **одна группа**
   Group1 = `base`→1, `base_shift`→2, `altgr`→3, `altgr_shift`→4.
-  `name[Group2]` и `key <CAPS>` не пишутся, `ISO_Next_Group`
+  `key <CAPS>` не пишется, `ISO_Next_Group`
   в выводе отсутствует. CapsLock отрабатывает штатным типом
   `FOUR_LEVEL_ALPHABETIC` (ряды 2–4) — как в системных дампах
   `docs/xkb-en_US.xkb` и `docs/xkb-ru_RU.xkb`: там тоже одна группа
@@ -172,8 +171,9 @@ XKB-коды идут по физическим рядам staggered-клави�
   `FOUR_LEVEL_ALPHABETIC`). Типы ключей Group2 — те же, что Group1
   (ряды 2–4 `FOUR_LEVEL_ALPHABETIC`, ряд 1/5 `FOUR_LEVEL`):
   обе группы четырёхуровневые, правило едино;
-- `name[Group1] = "<main.name>"`, при `false` плюс
-  `name[Group2] = "<main.name> (caps)"`.
+- `name[Group1] = "<main.name>"`. `name[Group2]` не пишется никогда:
+  libxkbcommon (XKB-305) отвергает имя для группы, отличной от
+  Group1, а upstream xkeyboard-config его не использует.
 
 Проверка соответствия: Group2 merged (`й`/`Й` на AD01…) совпадает
 с Group2 `ulo_combo` — те же ячейки caps-слоёв по валидатору.

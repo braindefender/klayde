@@ -270,13 +270,14 @@ describe("buildXkbKeys: caps_is_shift=true — одна группа", () => {
     expect(text.includes("key <CAPS>")).toBe(false);
   });
 
-  test("шапка two-group (merged): Group2 и ISO_Next_Group на месте", async () => {
+  test("шапка two-group (merged): ISO_Next_Group на месте, name[Group2] запрещён", async () => {
     const spec = await loadSpec("tests/fixtures/golden-merged.toml");
     expect(spec.main.capsIsShift).toBe(false);
     const { lines } = buildXkbText(spec);
     const text = lines.join("\n");
-    expect(text).toContain('name[Group2]= "Universal Layout Ortho Merged (caps)";');
     expect(text).toContain("key <CAPS> { [ ISO_Next_Group ] };");
+    // libxkbcommon (XKB-305) отвергает имя для группы != Group1
+    expect(text).not.toContain("name[Group2]");
   });
 });
 

@@ -1,7 +1,7 @@
 default partial alphanumeric_keys
 xkb_symbols "ULOEN" {
-    include "pc+inet(evdev)";
-    include "level3(ralt_switch)";
+    include "pc+inet(evdev)"
+    include "level3(ralt_switch)"
     name[Group1]= "Universal Layout Ortho English";
     key <AE01> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ 1, exclam, onesuperior, exclamdown ] };
     key <AE02> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ 2, at, twosuperior, onehalf ] };
@@ -11,8 +11,8 @@ xkb_symbols "ULOEN" {
     key <AE06> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ 6, asciicircum, U02C6 ] };
     key <AE07> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ 7, question, questiondown, U2048 ] };
     key <AE08> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ 8, asterisk, infinity ] };
-    key <AE09> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ 9, parenleft, quoteleft, quotedblleft ] };
-    key <AE10> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ 0, parenright, quoteright, quotedblright ] };
+    key <AE09> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ 9, parenleft, leftsinglequotemark, leftdoublequotemark ] };
+    key <AE10> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ 0, parenright, rightsinglequotemark, rightdoublequotemark ] };
     key <AD01> { type[Group1]="FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ q, Q, Greek_psi, Greek_PSI ] };
     key <AD02> { type[Group1]="FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ w, W, Greek_omega, Greek_OMEGA ] };
     key <AD03> { type[Group1]="FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ e, E, EuroSign ] };
@@ -44,7 +44,7 @@ xkb_symbols "ULOEN" {
     key <AB09> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ bracketleft, braceleft, bracketleft, braceleft ] };
     key <AB10> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ bracketright, braceright, bracketright, braceright ] };
     key <SPCE> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ space, space, nobreakspace, nobreakspace ] };
-    key <TLDE> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ apostrophe, quotedbl, grave, bullet ] };
+    key <TLDE> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ apostrophe, quotedbl, grave, U2022 ] };
     key <AE11> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ minus, underscore, endash, emdash ] };
     key <AE12> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ equal, plus, notequal, plusminus ] };
     key <AD11> { type[Group1]="FOUR_LEVEL", symbols[Group1] = [ comma, semicolon, comma, semicolon ] };

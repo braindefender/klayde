@@ -37,13 +37,17 @@ export function buildXkbText(
   const lines = [
     "default partial alphanumeric_keys",
     `xkb_symbols "${section}" {`,
-    '    include "pc+inet(evdev)";',
-    '    include "level3(ralt_switch)";',
+    // У include-строк нет терминатора (грамматика XKB; ср. upstream
+    // xkeyboard-config: include "level3(ralt_switch)" — без ';').
+    '    include "pc+inet(evdev)"',
+    '    include "level3(ralt_switch)"',
     `    name[Group1]= "${spec.main.name}";`,
+    // name[Group2] не пишем: libxkbcommon отвергает имя для группы,
+    // отличной от Group1 (XKB-305), upstream xkeyboard-config его
+    // не использует; имя второй группы приходит из правил/RMLVO.
     ...(spec.main.capsIsShift
       ? []
       : [
-          `    name[Group2]= "${spec.main.name} (caps)";`,
           "    key <CAPS> { [ ISO_Next_Group ] };",
         ]),
     ...keyLines.map((l) => `    ${l}`),

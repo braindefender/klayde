@@ -1,9 +1,8 @@
 default partial alphanumeric_keys
 xkb_symbols "ULOM" {
-    include "pc+inet(evdev)";
-    include "level3(ralt_switch)";
+    include "pc+inet(evdev)"
+    include "level3(ralt_switch)"
     name[Group1]= "Universal Layout Ortho Merged";
-    name[Group2]= "Universal Layout Ortho Merged (caps)";
     key <CAPS> { [ ISO_Next_Group ] };
     key <AE01> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ 1, exclam, onesuperior, exclamdown ], symbols[Group2] = [ 1, exclam, onesuperior, exclamdown ] };
     key <AE02> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ 2, at, twosuperior, onehalf ], symbols[Group2] = [ 2, at, twosuperior, onehalf ] };
@@ -13,8 +12,8 @@ xkb_symbols "ULOM" {
     key <AE06> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ 6, asciicircum, U02C6 ], symbols[Group2] = [ 6, asciicircum, U02C6 ] };
     key <AE07> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ 7, question, questiondown, U2048 ], symbols[Group2] = [ 7, question, questiondown, U2048 ] };
     key <AE08> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ 8, asterisk, infinity ], symbols[Group2] = [ 8, asterisk, infinity ] };
-    key <AE09> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ 9, parenleft, quoteleft, quotedblleft ], symbols[Group2] = [ 9, parenleft, quoteleft, quotedblleft ] };
-    key <AE10> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ 0, parenright, quoteright, quotedblright ], symbols[Group2] = [ 0, parenright, quoteright, quotedblright ] };
+    key <AE09> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ 9, parenleft, leftsinglequotemark, leftdoublequotemark ], symbols[Group2] = [ 9, parenleft, leftsinglequotemark, leftdoublequotemark ] };
+    key <AE10> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ 0, parenright, rightsinglequotemark, rightdoublequotemark ], symbols[Group2] = [ 0, parenright, rightsinglequotemark, rightdoublequotemark ] };
     key <AD01> { type[Group1]="FOUR_LEVEL_ALPHABETIC", type[Group2]="FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ q, Q, Greek_psi, Greek_PSI ], symbols[Group2] = [ Cyrillic_shorti, Cyrillic_SHORTI, Greek_psi, Greek_PSI ] };
     key <AD02> { type[Group1]="FOUR_LEVEL_ALPHABETIC", type[Group2]="FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ w, W, Greek_omega, Greek_OMEGA ], symbols[Group2] = [ Cyrillic_tse, Cyrillic_TSE, Greek_omega, Greek_OMEGA ] };
     key <AD03> { type[Group1]="FOUR_LEVEL_ALPHABETIC", type[Group2]="FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ e, E, EuroSign ], symbols[Group2] = [ Cyrillic_u, Cyrillic_U, EuroSign ] };
@@ -46,7 +45,7 @@ xkb_symbols "ULOM" {
     key <AB09> { type[Group1]="FOUR_LEVEL_ALPHABETIC", type[Group2]="FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ bracketleft, braceleft, bracketleft, braceleft ], symbols[Group2] = [ Cyrillic_yu, Cyrillic_YU, bracketleft, braceleft ] };
     key <AB10> { type[Group1]="FOUR_LEVEL_ALPHABETIC", type[Group2]="FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ bracketright, braceright, bracketright, braceright ], symbols[Group2] = [ Cyrillic_e, Cyrillic_E, bracketright, braceright ] };
     key <SPCE> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ space, space, nobreakspace, nobreakspace ], symbols[Group2] = [ space, space, nobreakspace, nobreakspace ] };
-    key <TLDE> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ apostrophe, quotedbl, grave, bullet ], symbols[Group2] = [ apostrophe, quotedbl, grave, bullet ] };
+    key <TLDE> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ apostrophe, quotedbl, grave, U2022 ], symbols[Group2] = [ apostrophe, quotedbl, grave, U2022 ] };
     key <AE11> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ minus, underscore, endash, emdash ], symbols[Group2] = [ minus, underscore, endash, emdash ] };
     key <AE12> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ equal, plus, notequal, plusminus ], symbols[Group2] = [ equal, plus, notequal, plusminus ] };
     key <AD11> { type[Group1]="FOUR_LEVEL", type[Group2]="FOUR_LEVEL", symbols[Group1] = [ comma, semicolon, comma, semicolon ], symbols[Group2] = [ comma, semicolon, comma, semicolon ] };

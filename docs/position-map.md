@@ -157,8 +157,8 @@
   caps_shift→2` (независимые caps; не-буквы — `@Trans` → копия base),
   уровни 3–4 дублируют Group1 (иначе после CapsLock XKB забыл бы AltGr-слои;
   паритет с Windows, где CapsLock AltGr-состояния не затрагивает).
-  `name[Group1] = "<main.name>"`, при `false` плюс
-  `name[Group2] = "<main.name> (caps)"`.
+  `name[Group1] = "<main.name>"`; `name[Group2]` не пишется никогда
+  (libxkbcommon, XKB-305, отвергает имя для группы, отличной от Group1).
 - **Типы клавиш:** ряды 2–4 — `type[Group1]="FOUR_LEVEL_ALPHABETIC"`
   (CapsLock-поведение уровней 1–2 по умолчанию), ряды 1/5 —
   `type[Group1]="FOUR_LEVEL"`; обе группы четырёхуровневые, правило едино.
