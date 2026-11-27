@@ -40,7 +40,7 @@ altgr = '''
 ¹        ²        ³        ⁴        ‰        ˆ        ¿        ∞        ‘        ’
 ψ        ω        €        ®        ё        ¥        λ        @None    @None    π
 α        §        °        £        γ        ₽        ø        @FatArr  «        »
-μ        ×        ©        √        β        η        ъ        <        >        &
+μ        ×        ©        √        β        ₸        ъ        <        >        &
 @Nbsp    `        –        ≠        [        ]        \        ~        \        .
 '''
 
@@ -48,7 +48,7 @@ altgr_shift = '''
 ¡        ½        ⅓        ¼        @None    @None    ⁈        @None    “        ”
 Ψ        Ω        €        ®        Ё        ¥        Λ        @None    @None    Π
 Α        Σ        Δ        £        Γ        ₽        Ø        @ThinArr ←        →
-Μ        @None    ¢        @None    Β        Η        Ъ        ≤        ≥        …
+Μ        @None    ¢        @None    Β        №        Ъ        ≤        ≥        …
 @Nbsp    •        —        ±        {        }        ¦        ≈        ¦        ,
 '''
 

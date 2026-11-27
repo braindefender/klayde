@@ -117,7 +117,7 @@ describe("data/xkb-keysyms.json: покрытие инвентаря layouts/", 
     need.add(0x40);
     // Каждый не-ASCII символ либо в таблице, либо в осознанном fallback-списке
     // (новый безымянный символ в layouts/ уронит этот тест громко).
-    const fallback = new Set([0x02c6, 0x2030, 0x2048, 0x2074, 0x2153, 0x221a, 0x2248, 0x20bd]);
+    const fallback = new Set([0x02c6, 0x2030, 0x2048, 0x2074, 0x2153, 0x221a, 0x2248, 0x20b8, 0x20bd]);
     const table = DEFAULT_XKB_KEYSYM_TABLE;
     for (const cp of need) {
       if (cp < 0x80 || cp === 0x20 || cp === 0x40) continue;
