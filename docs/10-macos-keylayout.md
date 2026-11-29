@@ -49,7 +49,7 @@
   `KLInfo_<keyboard_name>` ← единственная запись с
   `TICapsLockLanguageSwitchCapable` ← `capslock_language_switch_capable`,
   `TISIconIsTemplate` ← `icon_is_template`,
-  `TISInputSourceID` ← хардкод `<bundle_id>.<short_lower>` (в TOML не задаётся),
+  `TISInputSourceID` ← хардкод `<bundle_id>.keylayout.<keyboard_name>` (в TOML не задаётся),
   `TISIntendedLanguage` ← `intended_language`.
   В эталоне записей `KLInfo_*` две (`ENKbName` + `RUKbName`), т.к. эталонный
   bundle содержит сразу две раскладки; мы всегда пишем одну.

@@ -38,7 +38,7 @@
 (`capslock_language_switch_capable`, `icon_is_template`) — boolean;
 нарушение типа — `E_SCHEMA_TYPE`, битое значение отбрасывается и дальше
 действует дефолт. `bundle_id`/`input_source_id` в схеме отсутствуют
-(хардкод от `[main].short_name`): их наличие — `E_SCHEMA_UNKNOWN_KEY`.
+(хардкод от `[main].short_name` и `keyboard_name`): их наличие — `E_SCHEMA_UNKNOWN_KEY`.
 
 **V3. Скалярные поля `[main]`/`[msklc]`/`[macos]`.**
 Проверки из `docs/02-toml-schema.md`: непустота, длины, шаблоны
