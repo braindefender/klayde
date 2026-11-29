@@ -41,7 +41,7 @@ source_version = "1.0"
 
 # CFBundleIdentifier и TISInputSourceID в TOML запрещены
 # (E_SCHEMA_UNKNOWN_KEY): хардкод `com.klayde.keyboardlayout.<short_lower>`
-# и `<bundle_id>.<short_lower>` от [main].short_name.
+# от [main].short_name и `<bundle_id>.keylayout.<keyboard_name>`.
 
 [layout]
 base = '''
@@ -143,7 +143,8 @@ TOML-парсер к этому моменту уже мог исказить с
 | `icon_path` | string | — (иконки нет) | путь к файлу `.icns` относительно каталога TOML-схемы; в bundle копируется байт-в-байт как `Resources/<keyboard_name>.icns` |
 
 `bundle_id` / `input_source_id` в схеме отсутствуют (будет `E_SCHEMA_UNKNOWN_KEY`):
-генерируются как `com.klayde.keyboardlayout.<short_lower>` и `<bundle_id>.<short_lower>`.
+генерируются как `com.klayde.keyboardlayout.<short_lower>` и
+`<bundle_id>.keylayout.<keyboard_name>` с сохранением регистра `keyboard_name`.
 
 ## 5. Секция `[ligatures]`
 

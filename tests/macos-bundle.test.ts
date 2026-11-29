@@ -43,7 +43,7 @@ async function loadSpec(file: string): Promise<ValidatedSpec> {
 }
 
 describe("[macos]: дефолты без секции", () => {
-  test("valid-mini: все поля по умолчанию (id хардкод, версия 2.0)", async () => {
+  test("valid-mini: все поля по умолчанию (версия 2.0)", async () => {
     const spec = await loadSpec("tests/fixtures/valid-mini.toml");
     expect(spec.macos).toEqual({
       bundleId: "com.klayde.keyboardlayout.fixv",
@@ -52,7 +52,7 @@ describe("[macos]: дефолты без секции", () => {
       keyboardName: "FIXV",
       capslockLanguageSwitchCapable: false,
       iconIsTemplate: false,
-      inputSourceId: "com.klayde.keyboardlayout.fixv.fixv",
+      inputSourceId: "com.klayde.keyboardlayout.fixv.keylayout.FIXV",
       intendedLanguage: "en",
       buildVersion: "1.0",
       projectName: "Fixture Valid Mini",
@@ -61,7 +61,7 @@ describe("[macos]: дефолты без секции", () => {
     });
   });
 
-  test("keyboard_name: EN-US → ENUS, input_source_id lowercase", async () => {
+  test("keyboard_name: EN-US → ENUS, суффикс input_source_id сохраняет регистр", async () => {
     const base = await miniText();
     const text = base.replace('short_name = "FIXV"', 'short_name = "EN-US"');
     expect(text).not.toContain('short_name = "FIXV"');
@@ -69,7 +69,7 @@ describe("[macos]: дефолты без секции", () => {
     expect(errorCodes(r)).toEqual([]);
     expect(r.spec?.macos.keyboardName).toBe("ENUS");
     expect(r.spec?.macos.bundleId).toBe("com.klayde.keyboardlayout.en-us");
-    expect(r.spec?.macos.inputSourceId).toBe("com.klayde.keyboardlayout.en-us.en-us");
+    expect(r.spec?.macos.inputSourceId).toBe("com.klayde.keyboardlayout.en-us.keylayout.ENUS");
   });
 
   test("short_name без букв → E_MACOS_KEYBOARD_NAME", async () => {
@@ -82,7 +82,7 @@ describe("[macos]: дефолты без секции", () => {
 });
 
 describe("[macos]: явные значения", () => {
-  test("все поля из TOML попадают в spec, id — хардкод от short_name", async () => {
+  test("все поля из TOML попадают в spec, input_source_id использует keyboard_name", async () => {
     const base = await miniText();
     const r = validateText(
       "explicit.toml",
@@ -107,7 +107,7 @@ source_version = "4.5.6"`,
       keyboardName: "TestKB",
       capslockLanguageSwitchCapable: true,
       iconIsTemplate: true,
-      inputSourceId: "com.klayde.keyboardlayout.fixv.fixv",
+      inputSourceId: "com.klayde.keyboardlayout.fixv.keylayout.TestKB",
       intendedLanguage: "ru",
       buildVersion: "3",
       projectName: "Test Project",
@@ -248,7 +248,9 @@ describe("bundle: структура и маппинг", () => {
     expect(info).toContain("<string>2.0</string>");
     expect(info.match(/<key>KLInfo_/g)?.length ?? 0).toBe(1);
     expect(info).toContain("<key>KLInfo_FIXV</key>");
-    expect(info).toContain("<string>com.klayde.keyboardlayout.fixv.fixv</string>");
+    expect(info).toContain(
+      "<string>com.klayde.keyboardlayout.fixv.keylayout.FIXV</string>",
+    );
     expect(info).toContain("<string>en</string>");
 
     const version = await fs.readFile(p.versionPlist, "utf8");
@@ -271,7 +273,7 @@ describe("bundle: структура и маппинг", () => {
     expect(leftovers).toEqual([]);
   });
 
-  test("явный [macos] меняет plist и имена файлов (id всегда хардкод)", async () => {
+  test("явный keyboard_name меняет имена файлов и TISInputSourceID", async () => {
     const base = await miniText();
     const r = validateText(
       "explicit.toml",
@@ -293,7 +295,9 @@ intended_language = "ru"`,
     const info = await fs.readFile(p.infoPlist, "utf8");
     expect(info).toContain("<key>KLInfo_TestKB</key>");
     expect(info).toContain("<string>com.klayde.keyboardlayout.fixv</string>");
-    expect(info).toContain("<string>com.klayde.keyboardlayout.fixv.fixv</string>");
+    expect(info).toContain(
+      "<string>com.klayde.keyboardlayout.fixv.keylayout.TestKB</string>",
+    );
     expect(info).toContain("<string>ru</string>");
   });
 

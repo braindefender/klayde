@@ -377,7 +377,7 @@ export interface ResolvedMacos {
  * booleans=false,
  * bundle_id/input_source_id — ХАРДКОД, в TOML запрещены
  * (E_SCHEMA_UNKNOWN_KEY): bundle_id=`com.klayde.keyboardlayout.<short_lower>`,
- * input_source_id=`<bundle_id>.<short_lower>`,
+ * input_source_id=`<bundle_id>.keylayout.<keyboard_name>` с сохранением регистра,
  * intended_language="en".
  * Форматные нарушения — E_MACOS_*; зависимые проверки пропускаются,
  * если базовые [main]-значения отсутствуют (об их отсутствии уже сообщено в V2).
@@ -409,7 +409,7 @@ function resolveMacos(
   const sourceVersion = raw["source_version"] ?? MACOS_VERSION_DEFAULT;
   const intendedLanguage =
     raw["intended_language"] ?? MACOS_INTENDED_LANGUAGE_DEFAULT;
-  const inputSourceId = `${bundleId}.${shortLower}`;
+  const inputSourceId = `${bundleId}.keylayout.${keyboardName}`;
 
   // Производные bundle_name/project_name от битого [main].name не проверяем
   // (об ошибке первоисточника уже сообщено в V3; каскад ни к чему).

@@ -13,7 +13,7 @@
  *   bundle содержит сразу две раскладки):
  *     TICapsLockLanguageSwitchCapable ← capslock_language_switch_capable,
  *     TISIconIsTemplate ← icon_is_template,
- *     TISInputSourceID ← хардкод `<bundle_id>.<short_lower>`,
+ *     TISInputSourceID ← `<bundle_id>.keylayout.<keyboard_name>`,
  *     TISIntendedLanguage ← intended_language;
  * - `Contents/version.plist`:
  *   BuildVersion ← build_version,
